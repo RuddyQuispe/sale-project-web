@@ -11,7 +11,14 @@ export const routes: Routes = [
     path: '',
     component: Shell,
     canActivate: [authGuard],
-    children: [{ path: '', component: Home }],
+    children: [
+      { path: '', component: Home },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('./features/inventory/product-list/product-list').then((m) => m.ProductList),
+      },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];

@@ -1,5 +1,6 @@
 <mat-toolbar>
   <a routerLink="/" class="brand">Sale Project</a>
+  <a mat-button routerLink="/products">Products</a>
   <span class="spacer"></span>
   <span class="user">{{ session.user()?.username }}</span>
   <button mat-button type="button" (click)="logout()">Logout</button>
