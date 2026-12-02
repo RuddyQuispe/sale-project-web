@@ -3,10 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 
-import { Product } from '../../../models/inventory/product';
+import { clickButton, rowsOf } from '../../../../testing/dom';
+import { COFFEE } from '../../../../testing/inventory';
 import { ProductList } from './product-list';
-
-const COFFEE: Product = { id: 1, sku: 'SKU-001', name: 'Coffee 500g', price: 12.5, stock: 10 };
 
 describe('ProductList', () => {
   let fixture: ComponentFixture<ProductList>;
@@ -30,17 +29,7 @@ describe('ProductList', () => {
   afterEach(() => http.verify());
 
   function rows(): string[] {
-    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('tr.mat-mdc-row')).map((row) =>
-      Array.from(row.querySelectorAll('td'))
-        .map((cell) => cell.textContent!.trim())
-        .join(' '),
-    );
-  }
-
-  function clickButton(text: string): void {
-    const button = Array.from(document.querySelectorAll('button')).find((b) => b.textContent!.trim() === text);
-    expect(button, `button "${text}"`).toBeDefined();
-    button!.click();
+    return rowsOf(fixture.nativeElement);
   }
 
   function type(name: string, value: string): void {
