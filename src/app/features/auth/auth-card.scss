@@ -1,0 +1,12 @@
+.card {
+  max-width: 420px;
+  margin: 10vh auto 0;
+}
+
+mat-form-field {
+  display: block;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
