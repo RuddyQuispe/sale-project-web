@@ -1,4 +1,4 @@
-# ${API_URL} is replaced when the container starts (nginx image templates), so one image serves any environment
+# ${API_URL} and ${OTLP_URL} are replaced when the container starts (nginx image templates), so one image serves any environment
 server {
     listen 80;
     root /usr/share/nginx/html;
@@ -10,6 +10,12 @@ server {
         # Replaced, not appended: nginx is the edge, so an address sent by the client must not reach the rate limit
         proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Spans of the browser, sent to the OTLP endpoint of the trace backend (Jaeger) without CORS.
+    # Anyone who can reach the app can post spans here; production needs a collector with limits in front
+    location = /v1/traces {
+        proxy_pass ${OTLP_URL};
     }
 
     # Routes of the Angular router (/orders/9) are answered by the app itself
