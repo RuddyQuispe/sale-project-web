@@ -1,0 +1,24 @@
+# ${API_URL} is replaced when the container starts (nginx image templates), so one image serves any environment
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+
+    # Same origin for the web client and the API: the SameSite=Strict refresh cookie works and no CORS is needed
+    location /api/ {
+        proxy_pass ${API_URL};
+        proxy_set_header Host $http_host;
+        # Replaced, not appended: nginx is the edge, so an address sent by the client must not reach the rate limit
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Routes of the Angular router (/orders/9) are answered by the app itself
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Always revalidated, so a new deploy is picked up; the hashed bundles it points to can be cached for good
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+}

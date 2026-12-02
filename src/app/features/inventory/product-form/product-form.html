@@ -1,0 +1,32 @@
+<h2 mat-dialog-title>New product</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field>
+      <mat-label>SKU</mat-label>
+      <input matInput formControlName="sku" name="sku" maxlength="50" />
+      @if (form.controls.sku.hasError('duplicate')) {
+        <mat-error>SKU already exists</mat-error>
+      } @else {
+        <mat-error>Required, up to 50 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" name="name" maxlength="150" />
+      <mat-error>Required, up to 150 characters</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Price</mat-label>
+      <input matInput formControlName="price" name="price" inputmode="decimal" />
+      <mat-error>Greater than 0, up to 2 decimals</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="sending()">Save</button>
+  </mat-dialog-actions>
+</form>

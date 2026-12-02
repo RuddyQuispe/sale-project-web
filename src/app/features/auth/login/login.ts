@@ -5,13 +5,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { Session } from '../../../core/auth/session';
+import { detailOf } from '../../../core/http/problem';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule],
+  imports: [ReactiveFormsModule, RouterLink, MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
@@ -52,7 +53,7 @@ export class Login {
 
 function messageFor(error: HttpErrorResponse): string {
   if (error.status === 429) {
-    return `Too many attempts. Try again in ${error.headers.get('Retry-After')} seconds.`;
+    return detailOf(error);
   }
   if (error.status === 401) {
     return error.error?.detail ?? 'Invalid username or password';

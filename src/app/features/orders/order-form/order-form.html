@@ -1,0 +1,75 @@
+<div class="header">
+  <h1>New order</h1>
+  <a mat-button routerLink="/orders">Back to orders</a>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="addLine()" class="add-line">
+  <mat-form-field class="product">
+    <mat-label>Product</mat-label>
+    <mat-select formControlName="productId">
+      @for (product of catalog(); track product.id) {
+        <mat-option [value]="product.id" [disabled]="inOrder(product.id)">
+          {{ product.sku }} {{ product.name }} (stock {{ product.stock }})
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="quantity">
+    <mat-label>Quantity</mat-label>
+    <input matInput type="number" formControlName="quantity" name="quantity" min="1" max="1000000" />
+    <mat-error>Whole number from 1 to 1,000,000</mat-error>
+  </mat-form-field>
+
+  <button mat-stroked-button type="submit" [disabled]="full()">Add line</button>
+</form>
+
+<table mat-table [dataSource]="lines()">
+  <ng-container matColumnDef="sku">
+    <th mat-header-cell *matHeaderCellDef>SKU</th>
+    <td mat-cell *matCellDef="let line">{{ line.product.sku }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Product</th>
+    <td mat-cell *matCellDef="let line">{{ line.product.name }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="price">
+    <th mat-header-cell *matHeaderCellDef class="number">Price</th>
+    <td mat-cell *matCellDef="let line" class="number">{{ line.product.price | number: '1.2-2' }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="quantity">
+    <th mat-header-cell *matHeaderCellDef class="number">Quantity</th>
+    <td mat-cell *matCellDef="let line" class="number">{{ line.quantity }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="subtotal">
+    <th mat-header-cell *matHeaderCellDef class="number">Subtotal</th>
+    <td mat-cell *matCellDef="let line" class="number">{{ line.product.price * line.quantity | number: '1.2-2' }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="remove">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let line" class="number">
+      <button mat-icon-button type="button" (click)="removeLine(line.product.id)" aria-label="Remove line">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let line; columns: columns"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell empty" [attr.colspan]="columns.length">Add at least one product.</td>
+  </tr>
+</table>
+
+<p class="total">Estimated total: {{ total() | number: '1.2-2' }}</p>
+
+<div class="actions">
+  <button mat-flat-button type="button" (click)="confirm()" [disabled]="lines().length === 0 || sending()">
+    Confirm order
+  </button>
+</div>

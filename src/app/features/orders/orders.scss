@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.number {
+  text-align: right;
+}
+
+.empty {
+  padding: 16px;
+}
+
+.link {
+  cursor: pointer;
+}
+
+.total {
+  margin-top: 16px;
+  text-align: right;
+  font: var(--mat-sys-title-medium);
+}
