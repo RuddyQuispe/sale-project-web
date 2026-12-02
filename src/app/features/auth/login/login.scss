@@ -1,0 +1,12 @@
+.login {
+  max-width: 360px;
+  margin: 10vh auto 0;
+}
+
+mat-form-field {
+  display: block;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}

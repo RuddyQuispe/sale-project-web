@@ -6,3 +6,12 @@
 main {
   padding: 24px;
 }
+
+.spacer {
+  flex: 1;
+}
+
+.user {
+  margin-right: 8px;
+  font: var(--mat-sys-body-medium);
+}
