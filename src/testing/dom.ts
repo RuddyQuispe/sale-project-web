@@ -14,3 +14,13 @@ export function clickButton(text: string): void {
   }
   button.click();
 }
+
+export function typeInto(root: ParentNode, name: string, value: string): void {
+  const input = root.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+  if (input === null) {
+    throw new Error(`No input "${name}"`);
+  }
+  input.value = value;
+  input.dispatchEvent(new Event('input'));
+  input.dispatchEvent(new Event('blur'));
+}
